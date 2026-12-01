@@ -44,8 +44,8 @@ cairo (libcairo)                      1.18.4      LGPL-2.1 or MPL-1.1           
 GNU gettext runtime (libintl)         1.0         LGPL-2.1-or-later                              attached
 unixODBC (libodbc)                    2.3.14      LGPL-2.1-or-later                              attached
 libgit2                               1.9.2       GPL-2.0 with the libgit2 linking exception     attached
-Graphite2 (libgraphite2)              see note 2  LGPL-2.1-or-later or MPL-2.0 or GPL-2.0+       linked (note 2)
-GNU libtool libltdl (libltdl)         see note 2  LGPL-2.1-or-later                              linked (note 2)
+Graphite2 (libgraphite2)              1.3.14      LGPL-2.1-or-later or MPL-2.0 or GPL-2.0+       attached (note 2)
+GNU libtool libltdl (libltdl)         2.5.4       LGPL-2.1-or-later                              attached (note 2)
 Python (Python.framework)             3.9.13      PSF License 2.0 (licences/Python/LICENSE.txt)  https://www.python.org/downloads/source/
 Boost (atomic, charconv, chrono,      1.90.0      Boost Software License 1.0                     https://www.boost.org/
   container, date_time, locale,
@@ -75,10 +75,13 @@ Notes
 1. KiCad's macOS builds compile wxWidgets with kicad-mac-builder (https://gitlab.com/kicad/packaging/kicad-mac-builder),
    which may apply KiCad's own patches to wxWidgets 3.2.8. The attached tarball is the upstream 3.2.8 release; the
    patches, if any, are in kicad-mac-builder and in KiCad's wxWidgets fork (https://gitlab.com/kicad/code/wxWidgets).
-2. These came from Homebrew on KiCad's build machine, and their release version could not be read from the files:
-   libgraphite2.3.dylib has the library version 3.2.1 and libltdl.7.dylib 11.3.0. Their sources:
-   https://github.com/silnrsi/graphite/releases and https://ftp.gnu.org/gnu/libtool/. If you need the exact
-   source, open an issue at https://github.com/typmaxdev/typmax-kicad-helper/issues.
+2. These came from Homebrew on KiCad's build machine; their versions are pinned by the library version each dylib
+   states. libgraphite2.3.dylib states 3.2.1: graphite2 1.3.14's CMakeLists sets GRAPHITE_VERSION 3.2.1 (1.3.15 sets
+   3.3.1). libltdl.7.dylib states compatibility 11.0.0, current 11.3.0: libtool on macOS writes version-info C:R:A as
+   compatibility C+1, current C+1.R, so it is 10:3:3, which libtool 2.5.4 alone among GNU libtool releases (2.4.x
+   to 2.6.2, ftp.gnu.org and alpha.gnu.org) gives libltdl. Upstream tarballs: graphite2-1.3.14.tgz from
+   https://github.com/silnrsi/graphite/releases (SHA-256 as upstream's graphite2-1.3.14.sha256sum) and
+   libtool-2.5.4.tar.xz from https://ftp.gnu.org/gnu/libtool/ (its GPG signature checked).
 
 The test fixtures in test/fixtures (not part of the release archive) are from siderakb's pmw3360-pcb, under
 CERN-OHL-P-2.0; see test/fixtures/ATTRIBUTION.md.

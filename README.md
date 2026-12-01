@@ -121,10 +121,11 @@ for the versions in it:
 | `gettext-1.0.tar.xz` (libintl) | LGPL-2.1-or-later |
 | `unixODBC-2.3.14.tar.gz` | LGPL-2.1-or-later |
 | `libgit2-1.9.2.tar.gz` | GPL-2.0 with linking exception |
+| `graphite2-1.3.14.tgz` | LGPL-2.1-or-later or MPL-2.0 or GPL-2.0+ |
+| `libtool-2.5.4.tar.xz` (libltdl) | LGPL-2.1-or-later |
 
-`SOURCES.sha256` in the release lists their SHA-256 sums. Two LGPL libraries are not attached because their release
-version could not be read from the files KiCad ships: Graphite2 (<https://github.com/silnrsi/graphite/releases>) and
-GNU libtool's libltdl (<https://ftp.gnu.org/gnu/libtool/>). See [NOTICE](NOTICE). KiCad's macOS build scripts are
+`SOURCES.sha256` in the release lists their SHA-256 sums. [NOTICE](NOTICE) says how each version was pinned. KiCad's
+macOS build scripts are
 at <https://gitlab.com/kicad/packaging/kicad-mac-builder>.
 
 This repository's own files are under GPL-3.0-or-later. KiCad is a trademark of the KiCad project; this package is
