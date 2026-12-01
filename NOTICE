@@ -1,0 +1,87 @@
+Typmax KiCad helper
+===================
+
+This package is a trimmed copy of the kicad-cli program from KiCad 10.0.5 for macOS (arm64), with the shared
+libraries and plug-ins it loads. Nothing in it was modified except as listed under "Changes" below.
+
+KiCad
+-----
+KiCad 10.0.5, git commit 18fb9289ff0efdca53c0352ed81a0973f0a6b58c (tag 10.0.5)
+https://www.kicad.org/ - source: https://gitlab.com/kicad/code/kicad
+Copyright The KiCad Developers.
+Licence: GNU General Public License, version 3 or (at your option) any later version. See LICENSE.
+
+KiCad files in this package: Contents/MacOS/kicad-cli, Contents/PlugIns/_pcbnew.kiface,
+Contents/PlugIns/_eeschema.kiface, Contents/Frameworks/libkicommon, libkigal, libkiapi and libkicad_3dsg.
+
+Taken from the official macOS disk image kicad-unified-universal-10.0.5.dmg
+(SHA-256 9399e18609c6b94e708b375bb88455b94c55653ec427b81023d71ae42217d681), signed by KiCad Services Corporation
+(Apple team 9FQDHNY6U2).
+
+Changes
+-------
+- Only kicad-cli, its two plug-ins above and the libraries they load are kept. The rest of KiCad.app (the GUI
+  programs, symbol, footprint and 3D model libraries, Python's standard library, help, translations) is left out.
+- Each file is reduced to its arm64 slice (lipo -thin arm64) and its local symbols are removed (strip -x).
+- LC_RPATH entries naming KiCad's build machine (/Volumes/KiCadBuilder/..., /opt/homebrew/...) are deleted, so only
+  the libraries inside this package can be loaded.
+- KiCad's code signature is replaced with a Developer ID signature for Enraio (Apple team A3P62H3ZAR).
+
+Bundled libraries
+-----------------
+Versions are as kicad-cli 10.0.5 reports them (`kicad-cli version --format about`), or as the library's own file
+name, install name or embedded version string states them. "Source" says where the matching source is: "attached"
+means the source tarball is an asset of this package's GitHub release.
+
+Library                               Version     Licence                                        Source
+------------------------------------  ----------  ---------------------------------------------  --------------------
+wxWidgets (libwx_osx_cocoau,          3.2.8       wxWindows Library Licence 3.1                  attached (see note 1)
+  libwx_osx_cocoau_gl)                            (LGPL-2.0-or-later with a binary exception)
+Open CASCADE Technology (libTK*)      7.9.3       LGPL-2.1 with the Open CASCADE exception 1.0   attached
+ngspice (PlugIns/sim/libngspice)      45.2        BSD-3-Clause (ngspice's "modified BSD")        attached
+GLib (libglib-2.0)                    2.88.0      LGPL-2.1-or-later                              attached
+cairo (libcairo)                      1.18.4      LGPL-2.1 or MPL-1.1                            attached
+GNU gettext runtime (libintl)         1.0         LGPL-2.1-or-later                              attached
+unixODBC (libodbc)                    2.3.14      LGPL-2.1-or-later                              attached
+libgit2                               1.9.2       GPL-2.0 with the libgit2 linking exception     attached
+Graphite2 (libgraphite2)              see note 2  LGPL-2.1-or-later or MPL-2.0 or GPL-2.0+       linked (note 2)
+GNU libtool libltdl (libltdl)         see note 2  LGPL-2.1-or-later                              linked (note 2)
+Python (Python.framework)             3.9.13      PSF License 2.0 (licences/Python/LICENSE.txt)  https://www.python.org/downloads/source/
+Boost (atomic, charconv, chrono,      1.90.0      Boost Software License 1.0                     https://www.boost.org/
+  container, date_time, locale,
+  thread)
+FreeType (libfreetype)                2.14.3      FreeType License (FTL), chosen over GPL-2.0    https://freetype.org/
+HarfBuzz (libharfbuzz)                14.1.0      MIT ("Old MIT")                                https://harfbuzz.github.io/
+Fontconfig (libfontconfig)            2.17.1      MIT-style (Fontconfig licence)                 https://www.freedesktop.org/wiki/Software/fontconfig/
+pixman (libpixman-1)                  0.46.4      MIT                                            https://pixman.org/
+libpng (libpng16)                     1.6.57      libpng License 2.0                             http://www.libpng.org/pub/png/libpng.html
+ICU (libicudata, libicuuc,            78.3        Unicode License v3                             https://icu.unicode.org/
+  libicui18n)
+OpenSSL (libssl, libcrypto)           3.6.2       Apache-2.0                                     https://www.openssl.org/
+libssh2                               1.11.1      BSD-3-Clause                                   https://libssh2.org/
+Zstandard (libzstd)                   1.5.7       BSD-3-Clause                                   https://facebook.github.io/zstd/
+PCRE2 (libpcre2-8)                    10.47       BSD-3-Clause with the PCRE2 exception          https://www.pcre.org/
+oneTBB (libtbb, libtbbmalloc)         2022.3.0    Apache-2.0                                     https://github.com/uxlfoundation/oneTBB
+Protocol Buffers (libprotobuf,        34.1        BSD-3-Clause; utf8_range MIT                   https://github.com/protocolbuffers/protobuf
+  libutf8_validity)
+Abseil (libabsl_*)                    2601 LTS    Apache-2.0                                     https://abseil.io/
+NNG (libnng)                          1.11.0      MIT                                            https://nng.nanomsg.org/
+libX11, libXau, libXdmcp, libXext,    libX11      MIT/X11 licences                               https://www.x.org/
+  libXrender                          1.8.13
+libxcb (libxcb, libxcb-render,        -           MIT/X11                                        https://xcb.freedesktop.org/
+  libxcb-shm)
+
+Notes
+1. KiCad's macOS builds compile wxWidgets with kicad-mac-builder (https://gitlab.com/kicad/packaging/kicad-mac-builder),
+   which may apply KiCad's own patches to wxWidgets 3.2.8. The attached tarball is the upstream 3.2.8 release; the
+   patches, if any, are in kicad-mac-builder and in KiCad's wxWidgets fork (https://gitlab.com/kicad/code/wxWidgets).
+2. These came from Homebrew on KiCad's build machine, and their release version could not be read from the files:
+   libgraphite2.3.dylib has the library version 3.2.1 and libltdl.7.dylib 11.3.0. Their sources:
+   https://github.com/silnrsi/graphite/releases and https://ftp.gnu.org/gnu/libtool/. If you need the exact
+   source, open an issue at https://github.com/typmaxdev/typmax-kicad-helper/issues.
+
+The test fixtures in test/fixtures (not part of the release archive) are from siderakb's pmw3360-pcb, under
+CERN-OHL-P-2.0; see test/fixtures/ATTRIBUTION.md.
+
+The full text of each licence is published by its project at the address above. This package's own files
+(build.sh, test.sh, README.md) are under GPL-3.0-or-later, like KiCad.
